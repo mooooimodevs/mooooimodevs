@@ -21,6 +21,30 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: .github/profile-3d-settings.json # crimson & cobalt palette
 
+      # The language pie uses GitHub's language colors (blue TypeScript, etc.),
+      # which the action can't override. Swap every color that isn't part of
+      # the autumn palette for an autumn shade, in order of first appearance.
+      - name: Recolor language pie to autumn
+        run: |
+          python3 - <<'EOF'
+          import re
+          path = "profile-3d-contrib/profile-customize.svg"
+          svg = open(path, encoding="utf-8").read()
+          keep = {"#1A120D", "#F3E3C3", "#D9542B", "#B49A82", "#E9A23B"}
+          shades = ["#D9542B", "#E9A23B", "#9E2A14", "#6B3A1E", "#F0C98A", "#C76B3A", "#7A2E14"]
+          mapping = {}
+          def swap(m):
+              h = m.group(0).upper()
+              if h in keep:
+                  return m.group(0)
+              if h not in mapping:
+                  mapping[h] = shades[len(mapping) % len(shades)]
+              return mapping[h]
+          svg = re.sub(r"#[0-9a-fA-F]{6}\b", swap, svg)
+          open(path, "w", encoding="utf-8").write(svg)
+          print("recolored:", mapping)
+          EOF
+
       - name: Commit & Push
         run: |
           git config user.name github-actions
