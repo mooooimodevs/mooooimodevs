@@ -105,11 +105,6 @@
 </p>
 
 <p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=mooooimodevs&title_color=D9542B&text_color=F3E3C3&bg_color=1E1510&border_color=3A2A1F&icon_color=E9A23B&chart_color=D9542B" width="49%" alt="repos per language" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=mooooimodevs&title_color=D9542B&text_color=F3E3C3&bg_color=1E1510&border_color=3A2A1F&icon_color=E9A23B&chart_color=D9542B" width="49%" alt="most commit language" />
-</p>
-
-<p align="center">
   <img src="https://streak-stats.demolab.com?user=mooooimodevs&background=1E1510&border=3A2A1F&stroke=3A2A1F&ring=D9542B&fire=E9A23B&currStreakNum=F3E3C3&sideNums=F3E3C3&currStreakLabel=D9542B&sideLabels=E9A23B&dates=B49A82&border_radius=10&date_format=j%20M%5B%20Y%5D" alt="streak" />
 </p>
 
